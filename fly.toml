@@ -1,23 +1,26 @@
-app = "uptime"
-primary_region = "hkg"
+# fly.toml app configuration file generated for uptime-edyseq on 2026-12-30T10:52:47Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'uptime-edyseq'
+primary_region = 'sin'
 
 [build]
-  image = "louislam/uptime-kuma:2"
+  image = 'louislam/uptime-kuma:2'
 
 [[mounts]]
-  source = "uptime_kuma_data"
-  destination = "/app/data"
+  source = 'uptime_kuma_data'
+  destination = '/app/data'
 
 [http_service]
   internal_port = 3001
   force_https = true
+  auto_stop_machines = 'off'
   auto_start_machines = true
-  auto_stop_machines = "off"
   min_machines_running = 1
 
 [[vm]]
-  cpu_kind = "shared"
+  cpu_kind = 'shared'
   cpus = 1
   memory_mb = 512
-
-swap_size_mb = 512
